@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Base Secret · Web oficial</title>
+  <meta name="description" content="Web oficial del artista. Escucha 20 segundos de cada tema y salta a Spotify, SoundCloud y todas las plataformas.">
+  <meta property="og:title" content="The Base Secret · Web oficial">
+  <meta property="og:description" content="Escucha 20 segundos de cada tema y salta a tu plataforma favorita.">
+  <meta property="og:type" content="music.musician">
+  <meta property="og:image" content="img/marca/logo-original.png">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" type="image/png" href="img/marca/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Estilo activo. Alternativas guardadas: css/estilo-oro.css (futurista dorado), css/estilo-neon.css (futurista neón), css/estilo-calle.css (urbano rojo/blanco/negro) y css/estilo-agua.css (elegante). Solo cambia el nombre del archivo. -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a href="#inicio" class="logo"><img src="img/marca/logo-emblema-chico.png" alt=""><span data-nombre>THE BASE SECRET</span></a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="menu">
+      <a href="#musica">Música</a>
+      <a href="#videos">Videos</a>
+      <a href="#bio">Bio</a>
+      <a href="#shows">Shows</a>
+      <a href="#fans">Fans</a>
+      <a href="#contacto" class="btn-rojo">Booking</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="inicio" class="hero">
+      <div class="hero-fondo">
+        <div class="rejilla"></div><div class="sol"></div>
+        <span class="gota g1"></span><span class="gota g2"></span><span class="gota g3"></span>
+      </div>
+      <img class="hero-logo" src="img/marca/logo-emblema.png" alt="Logo de The Base Secret Studio">
+      <div class="destellos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-contenido">
+        <p class="etiqueta"><span class="punto"></span>Web oficial · <span data-ciudad></span></p>
+        <h1 data-nombre data-glitch>THE BASE SECRET</h1>
+        <p class="lema" data-lema></p>
+        <span class="sticker">NUEVO<br>SINGLE<br>2026</span>
+        <div class="hud"><span>SEÑAL · EN VIVO</span><span>BPM · 92</span><span>PREVIEW · 20S</span></div>
+        <div class="hero-botones">
+          <button class="btn-rojo grande" id="escuchar-ahora">▶ Escuchar ahora</button>
+          <a href="#musica" class="btn-borde grande">Ver música</a>
+        </div>
+      </div>
+      <div class="hero-cinta c1"><span>NUEVA MÚSICA · ESCUCHA 20 SEGUNDOS · NUEVA MÚSICA · ESCUCHA 20 SEGUNDOS · </span><span aria-hidden="true">NUEVA MÚSICA · ESCUCHA 20 SEGUNDOS · NUEVA MÚSICA · ESCUCHA 20 SEGUNDOS · </span></div>
+      <div class="hero-cinta c2"><span>SPOTIFY · SOUNDCLOUD · YOUTUBE · APPLE MUSIC · DEEZER · SPOTIFY · SOUNDCLOUD · YOUTUBE · </span><span aria-hidden="true">SPOTIFY · SOUNDCLOUD · YOUTUBE · APPLE MUSIC · DEEZER · SPOTIFY · SOUNDCLOUD · YOUTUBE · </span></div>
+      <svg class="olas" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ola o1" d="M0,120 C240,60 480,180 720,120 C960,60 1200,180 1440,120 L1440,220 L0,220 Z"/>
+        <path class="ola o2" d="M0,150 C200,110 440,200 720,150 C1000,100 1240,190 1440,150 L1440,220 L0,220 Z"/>
+        <path class="ola o3" d="M0,180 C260,150 520,210 720,180 C920,150 1180,210 1440,180 L1440,220 L0,220 Z"/>
+      </svg>
+    </section>
+
+    <!-- MÚSICA -->
+    <section id="musica" class="seccion">
+      <div class="titulo-seccion">
+        <span class="num">01</span>
+        <h2>Música</h2>
+        <p>Dale play: suenan 20 segundos. Si te engancha, escúchala completa en tu plataforma.</p>
+      </div>
+      <div class="filtros" role="tablist">
+        <button class="filtro activo" data-tipo="todos">Todo</button>
+        <button class="filtro" data-tipo="single">Singles</button>
+        <button class="filtro" data-tipo="ep">EP</button>
+        <button class="filtro" data-tipo="album">Álbum</button>
+        <button class="filtro" data-tipo="colaboracion">Colaboraciones</button>
+        <button class="filtro" data-tipo="freestyle">Freestyles</button>
+      </div>
+      <div class="galeria" id="galeria"></div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="seccion oscura">
+      <div class="titulo-seccion">
+        <span class="num">02</span>
+        <h2>Videos</h2>
+      </div>
+      <div class="videos" id="lista-videos"></div>
+    </section>
+
+    <!-- BIO -->
+    <section id="bio" class="seccion">
+      <div class="bio">
+        <div class="titulo-seccion">
+          <span class="num">03</span>
+          <h2>Biografía</h2>
+        </div>
+        <div class="bio-texto" id="bio-texto"></div>
+      </div>
+    </section>
+
+    <!-- SHOWS -->
+    <section id="shows" class="seccion roja">
+      <div class="titulo-seccion">
+        <span class="num">04</span>
+        <h2>Próximos shows</h2>
+      </div>
+      <ul class="shows" id="lista-shows"></ul>
+    </section>
+
+    <!-- FANS -->
+    <section id="fans" class="seccion oscura">
+      <div class="titulo-seccion">
+        <span class="num">05</span>
+        <h2>Únete a los fans</h2>
+        <p>Deja tu correo y escucha los lanzamientos antes que nadie.</p>
+      </div>
+      <form class="formulario" data-tipo-form="fans">
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" name="correo" placeholder="Tu correo" required>
+        <button type="submit" class="btn-rojo">Quiero enterarme</button>
+        <p class="aviso-form" role="status"></p>
+      </form>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="seccion">
+      <div class="titulo-seccion">
+        <span class="num">06</span>
+        <h2>Booking y contacto</h2>
+        <p>Shows, colaboraciones, medios y prensa.</p>
+      </div>
+      <div class="contacto">
+        <form class="formulario" data-tipo-form="booking">
+          <input type="text" name="nombre" placeholder="Nombre o empresa" required>
+          <input type="email" name="correo" placeholder="Correo" required>
+          <select name="motivo">
+            <option>Contratación / show</option>
+            <option>Colaboración</option>
+            <option>Prensa / medios</option>
+            <option>Otro</option>
+          </select>
+          <textarea name="mensaje" rows="4" placeholder="Cuéntanos fecha, lugar y detalles" required></textarea>
+          <button type="submit" class="btn-rojo">Enviar</button>
+          <p class="aviso-form" role="status"></p>
+        </form>
+        <div class="redes" id="redes"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img class="pie-logo" src="img/marca/logo.png" alt="The Base Secret Studio">
+    <p>© <span id="anio"></span> <span data-nombre>THE BASE SECRET</span>. Todos los derechos reservados.</p>
+    <p class="firma">Web creada por Tlgn. Lincoln Fajardo · Herramienta Cowork</p>
+  </footer>
+
+  <!-- Reproductor flotante -->
+  <div class="reproductor" id="reproductor" hidden>
+    <img src="" alt="" id="rep-portada">
+    <div class="rep-info">
+      <strong id="rep-titulo"></strong>
+      <div class="rep-barra"><span id="rep-progreso"></span></div>
+    </div>
+    <span class="rep-tiempo" id="rep-tiempo">0:00 / 0:20</span>
+    <button class="rep-btn" id="rep-btn" aria-label="Pausar">❚❚</button>
+  </div>
+
+  <script src="datos/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/animaciones.js"></script>
+</body>
+</html>
